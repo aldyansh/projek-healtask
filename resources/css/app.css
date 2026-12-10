@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --color-page: #f4dddd;
+    --color-shell: #fff9f8;
+    --color-brand: #a32d34;
+    --color-brand-dark: #81242a;
+    --color-brand-soft: #f8e9e8;
+    --color-ink: #33282a;
+    --color-muted: #887b7c;
+    --color-line: #efdddd;
+    --color-success: #477154;
+    --color-success-soft: #e7f1e8;
+    --color-warning: #9b6530;
+    --color-warning-soft: #f8edda;
+}
+
+:root {
+    color-scheme: light;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-page);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #d77c82;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
