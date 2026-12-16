@@ -1,6 +1,14 @@
 judul aplikasi: healtask
 deskripsi: aplikasi pengatur jadwal tugas dan pengingat kesehatan untuk mahasiswa
 
+konsep aplikasi:
+sebagai aplikasi manajemen waktu antara tugas, kegiatan, dan pola hidup sehat untuk mahasiswa.
+
+fitur utama: ada fitur kalender untuk mengatur jadwal apa yang akan dilakukan untuk mahasiswa pada tanggal tersebut lenkap serta estimasi waktunya.
+
+data utama dibagi menjadi 3 kelompok besar: tugas, kegiatan lainnya (bisa diisi sendiri contoh: kegiatan organisasi, ukm, dll), dan kesehatan (rekomendasi aktivitas fisik yang dapat dipilih pada halaman khusus.). yang kemudian data tersebut digunakan pada fitur kalender
+
+
 tech stack:
     Laravel
     Blade

@@ -2,15 +2,21 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PageNavigationTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
-     * Verify each demo page renders without loading database records.
+     * Verify each dashboard page renders for an authenticated database user.
      */
-    public function test_dashboard_pages_render_without_database_records(): void
+    public function test_dashboard_pages_render_for_an_authenticated_user(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $pages = [
             '/' => 'Ringkasan hari ini',
             '/tugas' => 'Rencanakan harimu',
@@ -23,5 +29,15 @@ class PageNavigationTest extends TestCase
                 ->assertOk()
                 ->assertSee($heading);
         }
+
+        $this->get('/tugas')
+            ->assertOk()
+            ->assertSee('Kalender tugas')
+            ->assertSee('Tugas pada tanggal');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Kalender tugas')
+            ->assertSee('data-calendar-grid', false);
     }
 }
