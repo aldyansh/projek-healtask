@@ -17,5 +17,7 @@ chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
+php artisan migrate --force
+php artisan db:seed --class=RecommendationSeeder --force
 
 exec apache2-foreground
