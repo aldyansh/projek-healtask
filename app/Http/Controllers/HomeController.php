@@ -13,7 +13,9 @@ class HomeController extends Controller
      */
     public function index(Request $request): View
     {
-        $tasks = $request->user()->tasks()
+        $user = $request->user();
+        $tasks = $user->tasks()
+            ->with('recommendation')
             ->orderBy('deadline')
             ->orderBy('waktu')
             ->get();
@@ -22,11 +24,23 @@ class HomeController extends Controller
         $totalTaskCount = $todayTasks->count();
         $upcomingTasks = $tasks->where('selesai', false)->take(3);
 
+        $todayHealthLog = $user->healthLogs()
+            ->where('tanggal', now()->toDateString())
+            ->first();
+        $waterGlasses = $todayHealthLog?->gelas_air ?? 0;
+        $waterTarget = max(1, (int) ($user->target_air ?? 8));
+        $activityMinutes = $todayHealthLog?->menit_aktivitas ?? 0;
+        $activityTarget = max(1, (int) ($user->target_aktivitas ?? 30));
+
         return view('pages.home', compact(
             'tasks',
             'upcomingTasks',
             'completedTaskCount',
             'totalTaskCount',
+            'waterGlasses',
+            'waterTarget',
+            'activityMinutes',
+            'activityTarget',
         ));
     }
 }

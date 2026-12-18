@@ -22,8 +22,8 @@
                 <div class="mb-4 flex items-center justify-between gap-3"><h2 id="summary-title" class="font-bold">Ringkasan hari ini</h2><a href="{{ route('kesehatan.index') }}" class="text-sm font-semibold text-brand hover:text-brand-dark">Lihat kesehatan <span aria-hidden="true">&rarr;</span></a></div>
                 <div class="grid grid-cols-3 gap-2 sm:gap-3">
                     <div class="rounded-xl bg-brand-soft px-2 py-4 text-center"><svg viewBox="0 0 24 24" class="mx-auto size-6 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><p class="mt-2 font-bold">{{ $completedTaskCount }} / {{ $totalTaskCount }}</p><p class="text-xs text-muted">Tugas hari ini</p></div>
-                    <div class="rounded-xl bg-brand-soft px-2 py-4 text-center"><svg viewBox="0 0 24 24" class="mx-auto size-6 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5S5.5 11 5.5 15.5a6.5 6.5 0 0 0 13 0C18.5 11 12 3.5 12 3.5Z"/></svg><p class="mt-2 font-bold">5 / 8</p><p class="text-xs text-muted">Gelas air</p></div>
-                    <div class="rounded-xl bg-brand-soft px-2 py-4 text-center"><svg viewBox="0 0 24 24" class="mx-auto size-6 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><p class="mt-2 font-bold">20 / 30</p><p class="text-xs text-muted">Menit aktif</p></div>
+                    <div class="rounded-xl bg-brand-soft px-2 py-4 text-center"><svg viewBox="0 0 24 24" class="mx-auto size-6 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5S5.5 11 5.5 15.5a6.5 6.5 0 0 0 13 0C18.5 11 12 3.5 12 3.5Z"/></svg><p class="mt-2 font-bold"><span data-home-water-count>{{ $waterGlasses }}</span> / {{ $waterTarget }}</p><p class="text-xs text-muted">Gelas air</p></div>
+                    <div class="rounded-xl bg-brand-soft px-2 py-4 text-center"><svg viewBox="0 0 24 24" class="mx-auto size-6 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><p class="mt-2 font-bold">{{ $activityMinutes }} / {{ $activityTarget }}</p><p class="text-xs text-muted">Menit aktif</p></div>
                 </div>
             </section>
 
@@ -78,7 +78,7 @@
                 </div>
                 <p class="mt-4 text-sm text-muted">Aktivitas ringan tetap berarti.</p><a href="{{ route('kesehatan.index') }}" class="mt-3 inline-flex text-sm font-bold text-brand hover:text-brand-dark">Buka ringkasan <span class="ml-1" aria-hidden="true">&rarr;</span></a>
             </section>
-            <section class="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5"><div><p class="font-bold">Target harian</p><p class="mt-1 text-sm text-muted">Air 5 dari 8 gelas</p></div><a href="{{ route('profil.show') }}" class="rounded-xl bg-brand-soft px-3 py-2 text-sm font-semibold text-brand-dark">Atur target</a></section>
+            <section class="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5"><div><p class="font-bold">Target harian</p><p class="mt-1 text-sm text-muted">Air <span data-home-water-count>{{ $waterGlasses }}</span> dari {{ $waterTarget }} gelas</p></div><a href="{{ route('kesehatan.index') }}#pengaturan-pengingat" class="rounded-xl bg-brand-soft px-3 py-2 text-sm font-semibold text-brand-dark">Pengingat</a></section>
         </aside>
     </div>
 @endsection

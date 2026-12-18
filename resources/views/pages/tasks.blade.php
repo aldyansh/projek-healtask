@@ -126,7 +126,14 @@
                         </form>
 
                         <div class="min-w-0 flex-1">
-                            <p data-task-title @class(['font-bold', 'line-through' => $task->selesai])>{{ $task->nama_tugas }}</p>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <p data-task-title @class(['font-bold', 'line-through' => $task->selesai])>{{ $task->nama_tugas }}</p>
+                                @if ($task->rekomendasi_id)
+                                    <span class="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-dark">
+                                        {{ $task->recommendation?->ikon ?? '🏃' }} Aktivitas fisik
+                                    </span>
+                                @endif
+                            </div>
                             @if ($task->deskripsi)
                                 <p class="mt-0.5 text-sm text-muted">{{ $task->deskripsi }}</p>
                             @endif

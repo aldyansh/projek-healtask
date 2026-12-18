@@ -11,7 +11,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['nama', 'email', 'password', 'target_air', 'target_aktivitas'])]
+#[Fillable([
+    'nama',
+    'email',
+    'password',
+    'target_air',
+    'target_aktivitas',
+    'pengingat_berdiri_aktif',
+    'interval_berdiri_menit',
+    'pengingat_air_aktif',
+    'interval_air_menit',
+])]
 #[Hidden(['password'])]
 class User extends Authenticatable
 {
@@ -31,6 +41,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the daily health logs owned by this user.
+     */
+    public function healthLogs(): HasMany
+    {
+        return $this->hasMany(HealthLog::class, 'user_id');
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -39,6 +57,12 @@ class User extends Authenticatable
     {
         return [
             'password' => 'hashed',
+            'target_air' => 'integer',
+            'target_aktivitas' => 'integer',
+            'pengingat_berdiri_aktif' => 'boolean',
+            'interval_berdiri_menit' => 'integer',
+            'pengingat_air_aktif' => 'boolean',
+            'interval_air_menit' => 'integer',
         ];
     }
 }

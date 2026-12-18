@@ -20,6 +20,7 @@ class PageNavigationTest extends TestCase
         $pages = [
             '/' => 'Ringkasan hari ini',
             '/tugas' => 'Rencanakan harimu',
+            '/aktivitas' => 'Pilih aktivitas fisik ke kalender',
             '/kesehatan' => 'Rawat dirimu hari ini',
             '/profil' => 'Data diri dan target harian',
         ];

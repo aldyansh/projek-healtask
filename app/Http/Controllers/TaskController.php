@@ -15,6 +15,7 @@ class TaskController extends Controller
     public function index(Request $request): View
     {
         $tasks = $request->user()->tasks()
+            ->with('recommendation')
             ->orderBy('deadline')
             ->orderBy('waktu')
             ->get();

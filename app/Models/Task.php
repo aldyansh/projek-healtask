@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'nama_tugas', 'deskripsi', 'deadline', 'waktu', 'estimasi_menit', 'prioritas', 'selesai', 'selesai_pada'])]
+#[Fillable(['user_id', 'rekomendasi_id', 'nama_tugas', 'deskripsi', 'deadline', 'waktu', 'estimasi_menit', 'prioritas', 'selesai', 'selesai_pada'])]
 class Task extends Model
 {
     /** @use HasFactory<TaskFactory> */
@@ -24,6 +24,14 @@ class Task extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the physical activity recommendation associated with this task, if any.
+     */
+    public function recommendation(): BelongsTo
+    {
+        return $this->belongsTo(Recommendation::class, 'rekomendasi_id');
     }
 
     /**

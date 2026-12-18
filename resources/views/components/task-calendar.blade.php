@@ -22,7 +22,13 @@
 
 <div hidden aria-hidden="true">
     @foreach ($tasks as $task)
-        <div data-calendar-task-row data-deadline-date="{{ $task->deadline->format('Y-m-d') }}" data-completed="{{ $task->selesai ? 'true' : 'false' }}">
+        <div
+            data-calendar-task-row
+            data-deadline-date="{{ $task->deadline->format('Y-m-d') }}"
+            data-completed="{{ $task->selesai ? 'true' : 'false' }}"
+            data-is-activity="{{ $task->rekomendasi_id ? 'true' : 'false' }}"
+            data-activity-icon="{{ $task->recommendation?->ikon ?? '' }}"
+        >
             <span data-task-title>{{ $task->nama_tugas }}</span>
             <span data-task-time>{{ $task->waktu ? substr($task->waktu, 0, 5) : '' }}</span>
             <span data-task-estimate>{{ $task->estimasi_menit }} menit</span>

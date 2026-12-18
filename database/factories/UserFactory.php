@@ -27,6 +27,12 @@ class UserFactory extends Factory
             'nama' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'password' => static::$password ??= Hash::make('password'),
+            'target_air' => 8,
+            'target_aktivitas' => 30,
+            'pengingat_berdiri_aktif' => true,
+            'interval_berdiri_menit' => 60,
+            'pengingat_air_aktif' => true,
+            'interval_air_menit' => 45,
         ];
     }
 }
