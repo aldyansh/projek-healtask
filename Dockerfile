@@ -10,15 +10,21 @@ RUN composer install \
     --prefer-dist \
     --optimize-autoloader
 
+
 # Stage 2: Build Vite frontend assets
 FROM node:22-alpine AS frontend-assets
 WORKDIR /app
+
+RUN npm install -g npm@10.9.9
+
 COPY package.json package-lock.json vite.config.js ./
 RUN npm ci
+
 COPY resources ./resources
 COPY public ./public
 COPY --from=composer-deps /app/vendor ./vendor
 RUN npm run build
+
 
 # Stage 3: Production PHP 8.4 + Apache runtime
 FROM php:8.4-apache
